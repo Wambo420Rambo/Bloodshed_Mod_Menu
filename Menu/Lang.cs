@@ -13,8 +13,13 @@ public static class Lang
     public static string Pick(string german, string english) => English ? english : german;
 
     /// <summary>For LaniakeaOptions.Translate: the English words, or null to keep the text.</summary>
-    public static string? Translate(string text) =>
-        English && ToEnglish.TryGetValue(text, out var english) ? english : null;
+    /// Laniakea draws section and page headings in capitals ("LAGE"), so those are looked up in capitals too.
+    public static string? Translate(string text)
+    {
+        if (!English) return null;
+        if (ToEnglish.TryGetValue(text, out var english)) return english;
+        return Upper.Value.TryGetValue(text, out var upper) ? upper : null;
+    }
 
     private static readonly Dictionary<string, string> ToEnglish = new()
     {
@@ -76,4 +81,12 @@ public static class Lang
         ["In der Zwischenablage ist kein Codex-Code."] = "There is no Codex code on the clipboard.",
         ["Der Code ist beschädigt."] = "The code is damaged.",
     };
+
+    private static readonly Lazy<Dictionary<string, string>> Upper = new(() =>
+    {
+        var upper = new Dictionary<string, string>();
+        foreach (var (german, english) in ToEnglish)
+            upper.TryAdd(german.ToUpperInvariant(), english.ToUpperInvariant());
+        return upper;
+    });
 }

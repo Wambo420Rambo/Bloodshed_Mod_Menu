@@ -48,7 +48,7 @@ public sealed class BloodButtonControl(string text, Plate plate, bool needsGame 
         {
             value = value == int.MaxValue ? 1 : value + 1;
             _splashAt = Environment.TickCount64;
-            if (needsGame && !Live.Connected) LaniakeaMenu.Notify("Bloodshed ist nicht verbunden. Starte zuerst das Spiel.", NoticeKind.Error);
+            if (needsGame && !Live.Connected) LaniakeaMenu.Notify(Lang.Pick("Bloodshed ist nicht verbunden. Starte zuerst das Spiel.", "Bloodshed is not connected. Start the game first."), NoticeKind.Error);
         }
 
         Paint(painter, theme, box, text, plate, Anim.Hover(context, hovered), (Environment.TickCount64 - _splashAt) / 450f);

@@ -3,7 +3,7 @@ using BloodshedMenu.Codex;
 using BloodshedMenu.Look;
 using Laniakea;
 
-// The menu process: the Codex des Kults. The plugin inside Bloodshed connects to the same
+// The menu process: the Codex of the Cult. The plugin inside Bloodshed connects to the same
 // Laniakea.Bridge name and reads these settings every frame.
 // Started by the plugin with the game ("--with-game"): close together with Bloodshed.
 // Started by hand: stay open across game restarts.

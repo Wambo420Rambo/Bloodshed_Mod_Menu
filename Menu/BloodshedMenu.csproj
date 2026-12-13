@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- The Laniakea UI menu process for the Bloodshed plugin: the "Codex des Kults". -->
+  <!-- The Laniakea UI menu process for the Bloodshed plugin: the "Codex of the Cult". -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>

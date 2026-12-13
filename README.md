@@ -1,4 +1,4 @@
-# 🩸 Bloodshed Mod Menu: Codex des Kults
+# 🩸 Bloodshed Mod Menu: Codex of the Cult
 
 A mod for the Steam game **[Bloodshed](https://store.steampowered.com/app/2747550/Bloodshed/)**, built on **[Laniakea UI](https://github.com/Wambo420Rambo/Laniakea_Framework) 1.3.0**.
 

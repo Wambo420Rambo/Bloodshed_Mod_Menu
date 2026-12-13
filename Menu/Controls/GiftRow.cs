@@ -48,7 +48,7 @@ public sealed class GiftRowControl(int min, int max) : Control<Vector2>
         {
             value.Y = value.Y >= 1_000_000f ? 1f : value.Y + 1f;
             _givenAt = Environment.TickCount64;
-            if (!Live.Connected) LaniakeaMenu.Notify("Bloodshed ist nicht verbunden. Starte zuerst das Spiel.", NoticeKind.Error);
+            if (!Live.Connected) LaniakeaMenu.Notify(Lang.Pick("Bloodshed ist nicht verbunden. Starte zuerst das Spiel.", "Bloodshed is not connected. Start the game first."), NoticeKind.Error);
         }
 
         // The give button: a small offering bowl with a drop falling in.
