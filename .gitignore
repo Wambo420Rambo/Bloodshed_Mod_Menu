@@ -9,7 +9,9 @@ obj/
 
 # IDE-specific folders
 .vs/
+.idea/
 .vscode/
 
 # NuGet packages
+# Laniakea comes from nuget.org now; the old local feed is not needed.
 packages/

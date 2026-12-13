@@ -14,13 +14,8 @@ namespace mod_menu
                 return;
             }
 
-            var devOptions = all[0];
-            var go = devOptions.gameObject;
-            bool wasActive = go.activeSelf;
-
             foreach (var achievement in all[0].achievements)
             {
-                Plugin.Log.LogInfo($"Processing achievement: {achievement.strTitle}");
                 if (achievement == null) continue;
 
                 all[0].UnlockAchievement(achievement);
@@ -28,6 +23,7 @@ namespace mod_menu
             }
 
             ForceSave();
+            Done("All achievements unlocked", "Alle Achievements gesetzt");
         }
 
         private void UnlockAll()
@@ -60,6 +56,7 @@ namespace mod_menu
             ForceSave();
 
             Plugin.Log.LogInfo("UnlockAll complete.");
+            Done("Everything unlocked", "Alles freigeschaltet");
 
         }
     }

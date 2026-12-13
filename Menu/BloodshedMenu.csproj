@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Laniakea UI menu process for the Bloodshed plugin: the "Codex des Kults". -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BloodshedMenu</RootNamespace>
+    <AssemblyName>BloodshedMenu</AssemblyName>
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 1.3.0 brings DrawLayout/MenuShell for the hand-drawn Codex window. -->
+    <PackageReference Include="Laniakea" Version="1.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pixelify Sans (SIL OFL 1.1) for titles; shipped next to the exe with its licence. -->
+    <None Update="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" Link="Fonts\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Where Bloodshed is installed; override with -p:BloodshedDir="D:\Games\Bloodshed". -->
+    <BloodshedDir Condition="'$(BloodshedDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Bloodshed</BloodshedDir>
+    <!-- Next to BepInEx's own folders, not inside plugins: BepInEx would try to load the menu's DLLs as plugins. -->
+    <CodexDir>$(BloodshedDir)\BepInEx\BloodshedMenu</CodexDir>
+  </PropertyGroup>
+
+  <!-- After every build the Codex goes to <Bloodshed>\BepInEx\BloodshedMenu, where the plugin starts it with the game.
+       -p:SkipDeploy=true builds only. Skipped quietly when Bloodshed has no BepInEx. -->
+  <Target Name="DeployCodex" AfterTargets="Build" Condition="'$(SkipDeploy)' != 'true' And Exists('$(BloodshedDir)\BepInEx')">
+    <ItemGroup>
+      <CodexFiles Include="$(OutDir)**\*.*" />
+    </ItemGroup>
+    <MakeDir Directories="$(CodexDir)" />
+    <!-- A running menu locks its files: that only warns, the next build after closing it copies them. -->
+    <Copy SourceFiles="@(CodexFiles)" DestinationFiles="@(CodexFiles->'$(CodexDir)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+    <Message Importance="high" Text="Codex copied to $(CodexDir)" />
+  </Target>
+
+</Project>

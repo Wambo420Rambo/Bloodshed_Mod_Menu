@@ -1,9 +1,23 @@
-﻿using com8com1.SCFPS;
+using com8com1.SCFPS;
 
 namespace mod_menu
 {
+    internal enum Offering { Revives, Rerolls, Aways, Holds, Tickets, SuperTickets, Coins }
+
+    /// <summary>The Economy chapter's offerings: the save's own currencies, one row or all at once.</summary>
     public partial class ModMenuBehaviour
     {
+        private static string OfferingDe(Offering o) => o switch
+        {
+            Offering.Revives => "Wiederbelebungen",
+            Offering.Rerolls => "Neuwürfe",
+            Offering.Aways => "Verbannungen",
+            Offering.Holds => "Halten",
+            Offering.Tickets => "Tickets",
+            Offering.SuperTickets => "Super-Tickets",
+            _ => "Münzen",
+        };
+
         private PersistentData GetPersistentData()
         {
             var pd = FindObjectOfType<PersistentData>();
@@ -11,83 +25,37 @@ namespace mod_menu
             return pd;
         }
 
-        private void AddHolds(int amount)
+        private void AddGifts()
         {
             var pd = GetPersistentData();
             if (pd == null) return;
-            pd.currentHolds += amount;
-            Plugin.Log.LogInfo($"Holds: {pd.currentHolds}");
-            ForceSave();
+            foreach (Offering offering in System.Enum.GetValues(typeof(Offering))) Add(pd, offering);
+            Plugin.Log.LogInfo("All offerings added.");
+            if (Cfg.SaveAfterGift) ForceSave();
+            Done("All offerings given", "Alle Opfergaben gegeben");
         }
 
-        private void AddAways(int amount)
+        private void Give(Offering offering)
         {
             var pd = GetPersistentData();
             if (pd == null) return;
-            pd.currentAways += amount;
-            Plugin.Log.LogInfo($"Aways: {pd.currentAways}");
-            ForceSave();
+            var amount = Add(pd, offering);
+            if (Cfg.SaveAfterGift) ForceSave();
+            Done($"+{amount:N0} {offering}", $"+{amount:N0} {OfferingDe(offering)}");
         }
 
-        private void AddCoins(float amount)
+        private static int Add(PersistentData pd, Offering offering)
         {
-            var pd = GetPersistentData();
-            if (pd == null) return;
-            pd.currentMoney += amount;
-            Plugin.Log.LogInfo($"Coins: {pd.currentMoney}");
-            ForceSave();
-        }
-
-        private void AddReRolls(int amount)
-        {
-            var pd = GetPersistentData();
-            if (pd == null) return;
-            pd.currentReRolls += amount;
-            Plugin.Log.LogInfo($"ReRolls: {pd.currentReRolls}");
-            ForceSave();
-        }
-
-        private void AddRevives(int amount)
-        {
-            var pd = GetPersistentData();
-            if (pd == null) return;
-            pd.currentRevives += amount;
-            Plugin.Log.LogInfo($"Revives: {pd.currentRevives}");
-            ForceSave();
-        }
-
-        private void AddSuperTickets(int amount)
-        {
-            var pd = GetPersistentData();
-            if (pd == null) return;
-            pd.currentSuperTickets += amount;
-            Plugin.Log.LogInfo($"SuperTickets: {pd.currentSuperTickets}");
-            ForceSave();
-        }
-
-        private void AddTickets(int amount)
-        {
-            var pd = GetPersistentData();
-            if (pd == null) return;
-            pd.currentTickets += amount;
-            Plugin.Log.LogInfo($"Tickets: {pd.currentTickets}");
-            ForceSave();
-        }
-
-        // Convenience — adds a chunk of everything at once
-        private void AddAllCurrencies(float coinAmount = 9999f, int otherAmount = 99)
-        {
-            var pd = GetPersistentData();
-            if (pd == null) return;
-            pd.currentHolds += otherAmount;
-            pd.currentAways += otherAmount;
-            pd.currentMoney += coinAmount;
-            pd.currentReRolls += otherAmount;
-            pd.currentRevives += otherAmount;
-            pd.currentSuperTickets += otherAmount;
-            pd.currentTickets += otherAmount;
-            Plugin.Log.LogInfo($"All currencies added.");
-            ForceSave();
+            switch (offering)
+            {
+                case Offering.Revives: pd.currentRevives += Cfg.GiftRevives; return Cfg.GiftRevives;
+                case Offering.Rerolls: pd.currentReRolls += Cfg.GiftRerolls; return Cfg.GiftRerolls;
+                case Offering.Aways: pd.currentAways += Cfg.GiftAways; return Cfg.GiftAways;
+                case Offering.Holds: pd.currentHolds += Cfg.GiftHolds; return Cfg.GiftHolds;
+                case Offering.Tickets: pd.currentTickets += Cfg.GiftTickets; return Cfg.GiftTickets;
+                case Offering.SuperTickets: pd.currentSuperTickets += Cfg.GiftSuperTickets; return Cfg.GiftSuperTickets;
+                default: pd.currentMoney += Cfg.GiftCoins; return Cfg.GiftCoins;
+            }
         }
     }
 }

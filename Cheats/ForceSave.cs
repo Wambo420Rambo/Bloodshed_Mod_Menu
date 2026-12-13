@@ -24,6 +24,7 @@ namespace mod_menu
             sdm.SaveAchievementData();
 
             Plugin.Log.LogInfo("ForceSave: Done.");
+            Done("Game saved", "Spielstand gesichert");
         }
     }
 }
