@@ -1,47 +1,20 @@
-# 🩸 Bloodshed Mod Menu: Codex of the Cult
+# Bloodshed Mod Menu · Codex of the Cult
 
-A mod for the Steam game **[Bloodshed](https://store.steampowered.com/app/2747550/Bloodshed/)**, built on **[Laniakea UI](https://github.com/Wambo420Rambo/Laniakea_Framework) 1.3.0**.
+**[Download the latest release](https://github.com/Wambo420Rambo/Bloodshed_Mod_Menu/releases/latest)** · [Installation](#installation) · [Chapters](#chapters) · [Building](#building) · [Laniakea UI on GitHub](https://github.com/Wambo420Rambo/Laniakea_Framework)
 
-The menu is a hand-drawn grimoire: an open book whose chapters you pick from a ritual circle, every control
-drawn by the mod itself (no stock Laniakea widgets), in a pixel blood-and-bone look of its own.
+Press **M** in [Bloodshed](https://store.steampowered.com/app/2747550/Bloodshed/) to open the Codex. Pick one of seven chapters on the ritual circle. The book turns to that chapter while the hunter’s card keeps your health, XP and gold in view.
 
-> ### 🌌 Built with [Laniakea UI](https://github.com/Wambo420Rambo/Laniakea_Framework)
-> The whole Codex is made with **Laniakea UI**, my open-source C# framework for overlay menus in single-player game mods.
-> Write a settings class, mark its fields with attributes, and Laniakea draws the menu, or paint your own like this grimoire with custom controls and a `DrawLayout`. `Laniakea.Bridge` connects it to your BepInEx plugin (Mono or IL2CPP).
-> Want a menu like this for your own mod? → [GitHub](https://github.com/Wambo420Rambo/Laniakea_Framework) · [Documentation](https://wambo420rambo.github.io/Laniakea_Framework/) · `dotnet new install Laniakea.Templates`
+![The Codex turns from the Dashboard to the Player and Look chapters and back](docs/images/codex.gif)
 
-It ships as two pieces that talk over a local named pipe:
+*Preview with sample run data. Select a page below for a full-size still image.*
 
-| Piece | Runs | Job |
-|---|---|---|
-| **`mod_menu.dll`** | inside Bloodshed (BepInEx IL2CPP plugin) | reads the menu's settings, runs the rites, publishes live values, freezes the game while the menu is open |
-| **`BloodshedMenu.exe`** | as its own .NET 10 process | the Codex overlay, drawn on top of the game window |
+| [Dashboard](docs/images/dashboard.png) | [Player](docs/images/player.png) | [Look](docs/images/look.png) |
+| --- | --- | --- |
+| Follow your kill rate and check active rites. | Adjust movement and character attributes. | Change the ink, switch languages or save a preset. |
 
----
+The [book and ritual circle](Menu/Codex/CodexLayout.cs) use a custom layout built with [Laniakea UI](https://github.com/Wambo420Rambo/Laniakea_Framework). The game pauses while the Codex is open. Press **M** again to return to the run or **End** to close the overlay process.
 
-## 📖 Chapters
-
-| Chapter | What's in it |
-|---|---|
-| **I · Dashboard** | Connection, life and XP bars, kills and run time, enemies nearby, kills-per-minute graph, active rites, quick heal / kill all |
-| **II · Combat** | Aimbot (smoothing, radius, aim point head / chest / body, always precise (no spread, recoil or precision loss), target rule: closest / lowest HP / elite first, bind with hold/toggle/always), aim circle, a true-to-scale preview of circle and ESP against your screen, infinite ammo, no overheat, no reload, ESP (boxes, health bars, name + distance, elite highlight, colour), damage multiplier, kill all |
-| **III · Player** | Godmode, max HP, heal, move speed, jump force, gravity, infinite air jumps, bunnyhop, dash without cooldown, no knockback, attributes (Might, Area, Cooldown, Luck, Attraction, Armor) |
-| **IV · Run** | Current level, set level (each level is a real level-up with its upgrade choice, shown once the Codex is closed), XP multiplier, set level, +1 level, XP magnet, infinite re-rolls / holds / aways, spawns off, camping penalty off, clear the horde, freeze timer, game speed |
-| **V · Economy** | Offerings (revives, re-rolls, aways, holds, tickets, super tickets, coins): type an amount into any tally, give one row with its bowl or all at once; unlock everything, all achievements, force save |
-| **VII · Arsenal** | Every weapon, passive, active ability and weapon trait the game has loaded: add or level up (+), remove (−), put an owned weapon in your hand, give the weapon in hand a trait. Owned and held items are lit |
-| **VI · Look** | Language (English by default, Deutsch), notice corner, radar overlay, its size and its place (drag it on a small copy of your screen), ink (Fresh Blood, Clotted, Venom), page turn, motion and glow, blood moon, and the **sigil book**: your settings as one `BLOOD1:` code to copy or paste, plus four save slots for whole configs (click a name to rename it; the slot in use is lit and says when your settings have changed since) |
-
-Language and notice corner switch at once (the Codex sets them in Laniakea's app state; if a future Laniakea moves them, it restarts itself instead). Both are kept in `%LocalAppData%\BloodshedCodex\prefs.json`; the sigil slots live next to it in `sigils/`.
-
-In game, the plugin draws the aim circle as a turning sigil ring in your ESP colour and, when Radar is on, a round radar where you placed it (60 m range, elites gold).
-
-The left column keeps the **hunter's card** (HP, XP, level, kills, gold, revives) in view on every page.
-
-**Keys:** `M` opens the Codex, `End` closes the menu process. `F1` aimbot, `F2` bunnyhop, `F3` godmode, `F4` infinite ammo, `F5` ESP.
-
----
-
-## 🚀 Installation
+## Installation
 
 ### What you need
 
@@ -77,9 +50,31 @@ If nothing opens, look in `BepInEx/LogOutput.log`: a line `Codex not found at �
 
 **Updating from V1.0:** just do step 4 and overwrite `mod_menu.dll`. The old in-game menu is replaced by the Codex.
 
----
+## Chapters
 
-## 🔨 Building
+| Chapter | What you can do |
+| --- | --- |
+| **I · Dashboard** | Check the connection, health, XP, kills, elapsed time and nearby enemies. The graph tracks kills per minute. Quick actions let you heal or clear the horde. |
+| **II · Combat** | Set aim smoothing, radius, aim point, target priority and key mode. Adjust accuracy, ammo, heat, reloads and damage. Preview the aim circle, boxes, health bars, names, distances and elite highlights at screen scale. |
+| **III · Player** | Set health, godmode, movement speed, jump force, gravity, air jumps, bunnyhop, dash and knockback. Adjust Might, Area, Cooldown, Luck, Attraction and Armor. |
+| **IV · Run** | Set your level, XP rate, magnet, re-rolls, holds and aways. Control spawns, the camping penalty, the timer and game speed. Level-up choices appear when you close the book. |
+| **V · Economy** | Add revives, re-rolls, aways, holds, tickets, super tickets or coins individually or together. Unlock content and achievements or force a save. |
+| **VI · Look** | Pick an ink colour, change the page animation, glow and blood moon, or position the radar. Switch between English and German and choose where notices appear. |
+| **VII · Arsenal** | Browse the items loaded by the game. Add, upgrade or remove weapons, passives and active abilities, equip an owned weapon or give it a trait. |
+
+**Quick keys** work with the book open or closed. **F1** toggles aimbot, **F2** bunnyhop, **F3** godmode, **F4** infinite ammo and **F5** ESP.
+
+### Saving and sharing settings
+
+Open **Look → Sigil Book** to copy or paste a `BLOOD1:` code. You can also save four presets locally. Click a slot name to rename it. The active slot lights up and shows when you have changed a setting since the last save.
+
+The Codex starts in English. Changes to the language and notification corner take effect immediately. The Codex keeps those preferences in `%LocalAppData%\BloodshedCodex\prefs.json` and the four presets in the adjacent `sigils` folder.
+
+### Overlay
+
+The aim circle uses your ESP colour. The radar covers 60 metres and marks elites in gold. To move it, drag the marker on the miniature screen in **Look**.
+
+## Building
 
 ```powershell
 dotnet build mod_menu.sln -c Release
@@ -91,9 +86,14 @@ dotnet build mod_menu.sln -c Release
 
 After every build the plugin's `PostBuild` target copies `mod_menu.dll` and `Laniakea.Bridge.dll` into `<Bloodshed>/BepInEx/plugins` and starts the game through Steam. `-p:BloodshedDir="D:\Games\Bloodshed"` points it at another install, `-p:SkipLaunch=true` copies without starting the game, `-p:SkipDeploy=true` builds only.
 
----
+## How the pieces fit
 
-## 🧩 How the pieces fit
+The BepInEx plugin and the overlay exchange settings and live values through a local named pipe using [Laniakea.Bridge](https://wambo420rambo.github.io/Laniakea_Framework/bridge/overview).
+
+| Piece | Runs | Job |
+|---|---|---|
+| **`mod_menu.dll`** | inside Bloodshed (BepInEx IL2CPP plugin) | reads the menu's settings, runs the rites, publishes live values, freezes the game while the menu is open |
+| **`BloodshedMenu.exe`** | as its own .NET 10 process | the Codex overlay, drawn on top of the game window |
 
 - The Codex window is a `LaniakeaOptions.DrawLayout`: `Menu/Codex/CodexLayout.cs` paints the night, the ritual circle, the hunter's card and the book, and lets Laniakea draw the open page inside it (saving, undo and scrolling stay Laniakea's).
 - Every control is a custom `Control<T>` in `Menu/Controls/` (switch, slider, stepper, bind, button, counter, skull rating, colour vial, meter, status, graph).
