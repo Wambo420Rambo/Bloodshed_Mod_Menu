@@ -13,8 +13,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 1.3.0 brings DrawLayout/MenuShell for the hand-drawn Codex window. -->
-    <PackageReference Include="Laniakea" Version="1.3.0" />
+    <!-- DrawLayout and MenuShell power the hand-drawn Codex window. -->
+    <PackageReference Include="Laniakea" Version="$(LaniakeaVersion)" />
   </ItemGroup>
 
   <ItemGroup>

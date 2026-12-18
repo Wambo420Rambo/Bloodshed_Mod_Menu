@@ -88,7 +88,7 @@ A plain Release build copies the plugin and overlay into the game folder and sta
 ### Source guide
 
 - [ModMenuBehaviour.cs](ModMenuBehaviour.cs) runs inside Bloodshed on .NET 6. It handles the pause, cursor and game updates. [Laniakea.Bridge](https://wambo420rambo.github.io/Laniakea_Framework/bridge/overview) carries settings and live values over a local named pipe.
-- [Menu/Program.cs](Menu/Program.cs) starts the .NET 10 overlay. Both projects use Laniakea 1.3.0. [Settings.cs](Menu/Settings.cs) assigns each control to a page. [Controls](Menu/Controls/) contains the custom widgets.
+- [Menu/Program.cs](Menu/Program.cs) starts the .NET 10 overlay. Both projects use the same Laniakea version from [Directory.Build.props](Directory.Build.props), currently 1.5.1. For a private test feed, override it for both projects with `-p:LaniakeaVersion=<candidate>` and build with `-p:SkipDeploy=true`. [Settings.cs](Menu/Settings.cs) assigns each control to a page. [Controls](Menu/Controls/) contains the custom widgets.
 - [Triggers.cs](Cheats/Triggers.cs) handles button presses, [Patches.cs](Cheats/Patches.cs) contains the Harmony hooks and [Scaled.cs](Cheats/Scaled.cs) tracks changes to base stats. The old Unity menu in [UI](UI/) is excluded from the build.
 
 Pixelify Sans is distributed under the [SIL Open Font License 1.1](Menu/Assets/Fonts/PixelifySans-OFL.txt).
